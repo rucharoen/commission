@@ -74,29 +74,29 @@ document
         <div class="result-card">
             <h3>ผลคอมมิชชั่นล่าสุด</h3>
             <p><strong>รหัสพนักงาน:</strong> ${employeeId}</p>
-            <p><strong>ยอดขายรวม:</strong> ${sales.toLocaleString()} บาท</p>
-            <p><strong>คอมมิชชั่น:</strong> ${commission.toLocaleString()} บาท</p>
+            <p><strong>ยอดขายรวม:</strong> ${sales.toLocaleString()} $</p>
+            <p><strong>คอมมิชชั่น:</strong> ${commission.toLocaleString()} $</p>
         </div>
     `;
 
-    document.getElementById("history-body").addEventListener("click", function (e) {
-  const btn = e.target.closest(".delete-btn");
-  if (!btn) return;
+//     document.getElementById("history-body").addEventListener("click", function (e) {
+//   const btn = e.target.closest(".delete-btn");
+//   if (!btn) return;
 
-  const row = btn.closest("tr");
-  const employeeId = row.querySelector("td")?.innerText || "";
+//   const row = btn.closest("tr");
+//   const employeeId = row.querySelector("td")?.innerText || "";
 
 
 
-  row.remove();
-});
+//   row.remove();
+// });
 
     const historyBody = document.getElementById("history-body");
     const row = document.createElement("tr");
     row.innerHTML = `
         <td>${employeeId}</td>
-        <td>${sales.toLocaleString()} บาท</td>
-        <td>${commission.toLocaleString()} บาท</td>
+        <td>${sales.toLocaleString()} $</td>
+        <td>${commission.toLocaleString()} $</td>
         <td><button type="button" class="delete-btn">ลบ</button></td>
     `;
 
@@ -109,6 +109,7 @@ const cancelDelete = document.getElementById("cancelDelete");
 const confirmDelete = document.getElementById("confirmDelete");
 
 let rowToDelete = null;
+let isDeleteAll = false;
 
 function openDeleteModal(row) {
   rowToDelete = row;
@@ -120,8 +121,19 @@ function openDeleteModal(row) {
 
 function closeDeleteModal() {
   rowToDelete = null;
+  isDeleteAll = false;
   deleteModal.classList.remove("show");
   deleteModal.setAttribute("aria-hidden", "true");
+}
+
+const clearAllBtn = document.getElementById("clearAllBtn");
+if (clearAllBtn) {
+  clearAllBtn.addEventListener("click", function () {
+    isDeleteAll = true;
+    deleteMessage.innerText = "ยืนยันการลบประวัติทั้งหมดใช่ไหม?";
+    deleteModal.classList.add("show");
+    deleteModal.setAttribute("aria-hidden", "false");
+  });
 }
 
 // ตอนกดปุ่มลบในตาราง
@@ -136,7 +148,11 @@ document.getElementById("history-body").addEventListener("click", function (e) {
 cancelDelete.addEventListener("click", closeDeleteModal);
 
 confirmDelete.addEventListener("click", function () {
-  if (rowToDelete) rowToDelete.remove();
+  if (isDeleteAll) {
+    document.getElementById("history-body").innerHTML = "";
+  } else if (rowToDelete) {
+    rowToDelete.remove();
+  }
   closeDeleteModal();
 });
 
