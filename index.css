@@ -88,6 +88,35 @@ body {
   box-shadow: var(--shadow-lg);
 }
 
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.history-header h2 {
+  margin-bottom: 0;
+}
+
+.btn-icon {
+  background: transparent;
+  color: #ef4444;
+  border: none;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: none;
+  transition: all 0.2s ease;
+}
+
+.btn-icon:hover {
+  background-color: #fee2e2;
+  transform: scale(1.1);
+  box-shadow: none;
+}
+
 .history-section h2 {
   text-align: center;
   margin-bottom: 20px;
@@ -195,6 +224,13 @@ button {
   box-shadow: var(--shadow-md);
 }
 
+/* ปุ่ม submit หลัก */
+#commissionForm button[type="submit"] {
+  width: 100%;
+  padding: 14px;
+  margin-top: 24px;
+}
+
 button:hover {
   background: var(--primary-hover);
   transform: translateY(-1px);
@@ -227,6 +263,10 @@ button:active {
   filter: brightness(0.95);
 }
 
+.btn-icon {
+  width: auto;
+  height: auto;
+}
 
 @media (min-width: 400px) {
   .form-grid {
